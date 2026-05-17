@@ -1,0 +1,119 @@
+{
+  "request_metadata": {
+    "subject_id": "CUST-00142",
+    "subject_email": "jane.doe@example.com",
+    "requested_at": "2026-05-17T03:08:42.021440+00:00",
+    "sla_deadline": "2026-06-16T03:08:42.021280+00:00",
+    "status": "completed"
+  },
+  "summary": {
+    "assets_scanned": 20,
+    "assets_deleted": 0,
+    "assets_retained": 0,
+    "assets_no_action": 20
+  },
+  "deletion_manifest": [],
+  "retention_manifest": [],
+  "no_action": [
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    },
+    {
+      "asset_id": null,
+      "asset_name": null,
+      "reason": "Non-PII asset \u2014 no subject data"
+    }
+  ]
+}

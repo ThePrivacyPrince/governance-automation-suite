@@ -1,0 +1,21 @@
+asset_id	asset_name	table_name	column_names	owner_slack_id	team	created_date	classification	sensitivity	tagged
+A001	User Profile Table	users	user_id|first_name|last_name|email|phone_number|date_of_birth	U001	marketing	2024-01-10			 false
+A002	Transaction Ledger	transactions	txn_id|acct_ref|txn_val|txn_date|merchant_code	U002	finance	2024-01-12			FALSE
+A003	Product Catalog	products	product_id|product_name|category|price|sku	U003	engineering	2024-02-01	Public	Non-PII	TRUE
+A004	Customer Support Tickets	support_tickets	ticket_id|user_ref|issue_desc|resolution|agent_id	U004	support	2024-02-14			FALSE
+A005	Payment Methods	payment_info	payment_id|card_last4|card_type|billing_zip|user_id	U001	finance	2024-02-20			FALSE
+A006	Session Logs	session_events	session_id|device_id|ip_address|event_type|timestamp	U005	engineering	2024-03-01			FALSE
+A007	Employee Directory	employees	emp_id|full_name|ssn|salary|department|manager_id	U006	hr	2024-03-05			FALSE
+A008	Marketing Segments	segments	segment_id|segment_name|criteria|audience_size	U002	marketing	2024-03-10	Internal	Non-PII	TRUE
+A009	Health Records	patient_data	patient_id|diagnosis_code|treatment|medication|dob|insurance_id	U007	operations	2024-03-15			FALSE
+A010	Inventory Snapshots	inventory	item_id|warehouse_loc|qty_on_hand|reorder_threshold	U003	engineering	2024-03-18	Public	Non-PII	TRUE
+A011	Email Campaign Log	email_campaigns	campaign_id|recipient_email|open_rate|send_timestamp|unsubscribe_flag	U002	marketing	2024-04-01			FALSE
+A012	Access Control Log	access_logs	log_id|user_id|resource|action|timestamp|ip_address	U005	security	2024-04-05	Confidential	Internal	TRUE
+A013	Vendor Contracts	vendor_data	vendor_id|contact_name|contact_email|contract_value|expiry_date	U008	procurement	2024-04-10			FALSE
+A014	Analytics Events	clickstream	event_id|anon_user_id|page_url|referrer|device_type|geo_region	U005	analytics	2024-04-15			FALSE
+A015	Churn Predictions	ml_churn	model_run_id|user_ref|churn_score|feature_hash|prediction_date	U009	data_science	2024-04-20			FALSE
+A016	Order History	orders	order_id|customer_id|shipping_addr|billing_addr|order_total|status	U002	finance	2024-05-01			FALSE
+A017	Config Metadata	app_config	config_id|service_name|env|version|last_updated	U003	engineering	2024-05-03	Public	Non-PII	TRUE
+A018	KYC Records	kyc_verification	kyc_id|user_id|doc_type|doc_number|verification_status|verified_at	U006	compliance	2024-05-05			FALSE
+A019	Geolocation Data	location_pings	ping_id|device_id|lat|lng|accuracy|timestamp	U005	engineering	2024-05-08			FALSE
+A020	Referral Program	referrals	referral_id|referrer_email|referee_email|reward_val|redeemed	U002	marketing	2024-05-10			FALSE

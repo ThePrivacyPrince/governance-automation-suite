@@ -1,0 +1,143 @@
+# Governance Automation Suite
+
+A Python-based data governance automation toolkit that turns manual, curator-heavy compliance processes into scalable, policy-driven pipelines.
+
+Built to demonstrate real-world GRC engineering patterns: automated asset classification, tiered escalation workflows, GDPR right-to-erasure processing, and a live compliance monitoring dashboard.
+
+---
+
+## What it does
+
+| Module | What it solves |
+|---|---|
+| **Asset Classifier** | Scans untagged data catalog assets. Rule-based PII detection first. LLM classification for ambiguous cases. Auto-tags high-confidence results. |
+| **Escalation Engine** | Reads unresolved assets. Fires tiered Slack alerts to owners → managers → GRC team based on how long the issue has been open. |
+| **GDPR Erasure Workflow** | Processes right-to-erasure requests end-to-end: scans catalog, generates deletion manifest, applies retention rules, produces audit evidence. |
+| **Compliance Dashboard** | Streamlit dashboard showing real-time governance posture: coverage %, PII surface area, escalation status, compliance risks. |
+
+---
+
+## Architecture
+
+```
+data/mock_catalog.csv         ← Input: 20 data assets across 9 teams
+        │
+        ▼
+classifier/classifier.py      ← Pass 1: regex rules (rules.py)
+        │                        Pass 2: LLM mock for ambiguous cases (llm_mock.py)
+        ▼
+data/classified_assets.json   ← Output: every asset tagged with sensitivity + confidence
+        │
+        ├──▶ escalation/escalation_engine.py  → Slack alerts by tier → data/escalation_log.json
+        │
+        ├──▶ gdpr/erasure_workflow.py          → Deletion manifest → data/erasure_log.json
+        │
+        └──▶ dashboard/app.py                  → Streamlit live view
+```
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/YOUR_USERNAME/governance-automation-suite
+cd governance-automation-suite
+
+pip install -r requirements.txt
+
+cp .env.example .env          # optional: add SLACK_WEBHOOK_URL for real alerts
+
+python pipeline.py            # run classifier + escalation
+python pipeline.py --all      # full pipeline including GDPR erasure demo
+
+streamlit run dashboard/app.py  # launch monitoring dashboard
+```
+
+---
+
+## Classification logic
+
+Two-pass strategy based on the principle: *use rules for what's obvious, use AI for what's ambiguous.*
+
+**Pass 1 — Rule-based (rules.py)**
+Regex pattern matching on column names with confidence weights. Columns like `ssn`, `email`, or `card_last4` score at 1.0 confidence and get auto-tagged immediately. No API call needed, no latency.
+
+**Pass 2 — LLM classification (llm_mock.py)**
+Assets that scored below the confidence threshold (0.75) are sent to an LLM with a structured prompt asking for sensitivity level, PII flag, and reasoning. Currently uses a deterministic mock that mirrors real API response structure — swap in an actual Anthropic or OpenAI call by replacing one function.
+
+The prompt used for each asset is preserved in the output JSON for full auditability.
+
+---
+
+## Escalation tiers
+
+| Tier | Trigger | Action |
+|---|---|---|
+| 1 | 0–2 days unresolved | Slack DM to data owner with resolve button |
+| 2 | 2–5 days unresolved | Escalate to manager, post to team channel |
+| 3 | 5+ days unresolved | Auto-flag as compliance risk, alert GRC channel |
+
+Slack runs in **mock mode by default** — alerts print to console. Add `SLACK_WEBHOOK_URL` to `.env` to send real messages. Uses Slack Block Kit for interactive buttons (resolve, acknowledge).
+
+---
+
+## GDPR erasure workflow
+
+Processes Article 17 right-to-erasure requests with a 30-day SLA clock.
+
+1. Intake request → extract subject identifier → start timer
+2. Scan classified catalog for all assets containing PII
+3. Check retention rules by team (finance/compliance/HR have legal hold)
+4. Apply deletion strategy by sensitivity: hard delete (Restricted), anonymize (Confidential/Internal)
+5. Write audit manifest with timestamps → compliance evidence
+
+Output (`data/erasure_log.json`) is structured for regulator review: what was deleted, from where, what was retained, and the legal basis for each retention.
+
+---
+
+## Dashboard
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Shows:
+- Total assets / auto-tagged / needs review / PII detected / coverage %
+- Sensitivity distribution chart
+- Assets by team chart
+- Active compliance risks table
+- Filterable full asset registry (team, sensitivity, status)
+
+Auto-refreshes every 5 minutes via Streamlit cache TTL.
+
+---
+
+## Extending to production
+
+| Mock component | Production replacement |
+|---|---|
+| `data/mock_catalog.csv` | Collibra / Alation / DataHub REST API |
+| `llm_mock.py` | Anthropic `claude-sonnet-4-20250514` API call |
+| `SIMULATED_OPEN_DAYS` | Query open tickets from Jira/ServiceNow |
+| `MANAGER_MAP` | Okta / Workday HRIS API lookup |
+| `_simulate_deletion()` | Per-system DELETE queries + warehouse anonymization |
+| Streamlit dashboard | Grafana + Postgres for production-grade monitoring |
+
+---
+
+## Tech stack
+
+- Python 3.11+
+- Streamlit (dashboard)
+- Slack Incoming Webhooks + Block Kit (escalation)
+- Pandas (data processing)
+- python-dotenv (config)
+- No external data store required — runs on flat files for portability
+
+---
+
+## Author
+
+Built by Irvens Eristil (Frost) — GRC Engineer with experience building TPRM and compliance automation programs at New York Power Authority and Major League Baseball.
+
+GitHub: [github.com/YOUR_USERNAME](https://github.com/theprivacyprince)
